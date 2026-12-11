@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
+</head>
+<body>
+
+    <h1>Iniciar sesión</h1>
+
+    <form id="loginForm">
+
+        <label>Correo electrónico:</label>
+        <br>
+        <input type="email" id="usuario" required>
+        <br><br>
+
+        <label>Contraseña:</label>
+        <br>
+        <input type="password" id="password" required>
+        <br><br>
+
+        <button type="submit">Iniciar sesión</button>
+
+    </form>
+
+    <p id="mensaje"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const SUPABASE_URL = "https://hypxybgvxvpwfqflijty.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_x6A2XiGzM9F2Qlk9xwBUvA_UK3HoJJz";
+
+        const clienteSupabase = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const formulario = document.getElementById("loginForm");
+        const mensaje = document.getElementById("mensaje");
+
+        formulario.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            mensaje.textContent = "Verificando usuario...";
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const password = document.getElementById("password").value;
+
+            try {
+
+                const { data, error } =
+                    await clienteSupabase.auth.signInWithPassword({
+                        email: usuario,
+                        password: password
+                    });
+
+                if (error) {
+                    mensaje.textContent = "Error: " + error.message;
+                    return;
+                }
+
+                mensaje.textContent = "¡Bienvenido! Inicio de sesión exitoso.";
+
+                setTimeout(function() {
+                    window.location.href = "bienvenida.html";
+                }, 1500);
+
+            } catch (error) {
+
+                mensaje.textContent =
+                    "Error de conexión: " + error.message;
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>
